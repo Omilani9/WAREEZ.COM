@@ -1008,3 +1008,20 @@ body.cookie-open .footer{padding-bottom:190px}
   .card-visual{height:auto;aspect-ratio:16/10}
   .live-tag{left:8px;top:8px;padding:4px 9px;font-size:.52rem}
 }
+
+/* ================= GAMES: HIDDEN UNTIL UNLOCKED FROM THE TERMINAL =================
+   Bug Hunter and the banner puzzle are no longer part of the normal homepage
+   scroll. They only appear after the visitor types "play" or "puzzle" in the
+   terminal (or taps the matching chip), which removes this class. */
+.locked-game{display:none}
+.locked-game.unlocking{
+  display:block;
+  animation:unlockFade .5s ease both;
+}
+@keyframes unlockFade{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .locked-game.unlocking{animation:none}
+}
