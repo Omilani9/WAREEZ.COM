@@ -105,6 +105,21 @@
     if (track) track.innerHTML += track.innerHTML;
   }
 
+  /* Bug Hunter and the banner puzzle start hidden (see .locked-game in
+     style.css) and are only revealed here, from the terminal. */
+  function unlockGame(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.classList.contains("locked-game")) {
+      el.classList.remove("locked-game");
+      el.classList.add("unlocking");
+      el.addEventListener("animationend", () => el.classList.remove("unlocking"), { once: true });
+    }
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    });
+  }
+
   /* ---------- 5. TERMINAL ---------- */
   function initTerminal() {
     const body  = $("#term-body");
@@ -222,14 +237,12 @@
       async play() {
         await say(["Loading Bug Hunter…"], "ok");
         await wait(400);
-        const g = document.getElementById("game");
-        if (g) g.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        unlockGame("game");
       },
       async puzzle() {
         await say(["Loading the banner puzzle…"], "ok");
         await wait(400);
-        const g = document.getElementById("puzzle");
-        if (g) g.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        unlockGame("puzzle");
       },
       clear() { body.innerHTML = ""; return Promise.resolve(); }
     };
